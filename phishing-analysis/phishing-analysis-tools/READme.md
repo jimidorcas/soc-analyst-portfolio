@@ -21,8 +21,8 @@ Inspecting the raw email source (`View -> Message Source`) in Mozilla Thunderbir
 * **Originating & Relay IPs:** Relayed through `180[.]242[.]199[.]101` (`://google.com`) and `209[.]85[.]167[.]226` to receiving server `10[.]197[.]37[.]234`
 * **Safe URL Extraction:** Rather than interacting with the rendered HTML button, inspecting the raw `<a href=...>` anchor tag in the message source extracted the shortened redirect URL (`hxxps://t[.]co/yuxfZm8KPg?amp=1`) without triggering external tracking pixels.
 
-![Message Header Analyzer Relay Timeline](Screenshots/01-header-timeline.jpg)
-![SPF DKIM DMARC Authentication Failures](Screenshots/02-spf-dkim-dmarc-headers.jpg)
+![Message Header Analyzer Relay Timeline](screenshots/01-header-timeline.jpg)
+![SPF DKIM DMARC Authentication Failures](screenshots/02-spf-dkim-dmarc-headers.jpg)
 
 ---
 
@@ -37,7 +37,7 @@ Analyzing a suspected Netflix billing PDF attachment inside **ANY.RUN** revealed
 * **Process Execution Lineage:** `AcroRd32.exe` (PID 2088) spawned Internet Explorer (`iexplore.exe`, PID 1840) with command-line argument `hxxps://lihi1[.]com/JqdmJ`.
 * **DNS Resolution:** The domain `lihi1[.]com` resolved to `35[.]244[.]149[.]249` (TCP port `443`).
 
-![ANY.RUN PDF Sandbox Execution and DNS Resolution](Screenshots/03-anyrun-pdf-dns.jpg)
+![ANY.RUN PDF Sandbox Execution and DNS Resolution](screenshots/03-anyrun-pdf-dns.jpg)
 
 ---
 
@@ -54,8 +54,8 @@ Detonating a supplier-themed Excel lure (`CBJ200620039539.xlsx`) in **ANY.RUN** 
   * `EQNEDT32.EXE` issued an HTTP `GET` request to `hxxp://biz9holdings[.]com/INVOICE/COVID19.exe` (resolving to `204[.]11[.]56[.]48:80`), followed by a `302` redirect to `findresults[.]site`.
   * **IDS Alerts Triggered:** `ET TROJAN Possible Malicious Macro DL EXE Feb 2016` (SID `2022550`) and `ET INFO Suspicious GET Request with Possible COVID-19 URI M1` (SID `2029753`).
 
-![ANY.RUN Excel Equation Editor Exploitation](Screenshots/04-anyrun-excel-eqnedt32.jpg)
-![ANY.RUN Network Threats and Payload Download](Screenshots/05-anyrun-excel-network-threats.jpg)
+![ANY.RUN Excel Equation Editor Exploitation](screenshots/04-anyrun-excel-eqnedt32.jpg)
+![ANY.RUN Network Threats and Payload Download](screenshots/05-anyrun-excel-network-threats.jpg)
 
 ---
 
