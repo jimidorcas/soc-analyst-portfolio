@@ -54,7 +54,7 @@ Detonating a supplier-themed Excel lure (`CBJ200620039539.xlsx`) in **ANY.RUN** 
   * `EQNEDT32.EXE` issued an HTTP `GET` request to `hxxp://biz9holdings[.]com/INVOICE/COVID19.exe` (resolving to `204[.]11[.]56[.]48:80`), followed by a `302` redirect to `findresults[.]site`.
   * **IDS Alerts Triggered:** `ET TROJAN Possible Malicious Macro DL EXE Feb 2016` (SID `2022550`) and `ET INFO Suspicious GET Request with Possible COVID-19 URI M1` (SID `2029753`).
 
-![ANY.RUN Excel Equation Editor Exploitation](screenshots/04-anyrun-excel-eqnedt32.jpg)
+![ANY.RUN Excel Equation Editor Exploitation](screenshots/04-anyrun-excel-eqnedt32jpg.jpg)
 ![ANY.RUN Network Threats and Payload Download](screenshots/05-anyrun-excel-network-threats.jpg)
 
 ---
