@@ -129,5 +129,3 @@ Get-WinEvent -Path .\Investigation-4.evtx -FilterXPath '*/System/EventID=3' | fl
 
 ---
 
-## 6. Mission Debrief
-For a summary of key investigation wins, methodology takeaways, and areas for improvement from this lab, view the [Post-Incident Mission Debrief](./debrief).
