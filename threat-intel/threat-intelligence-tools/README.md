@@ -31,7 +31,7 @@ Using the **Abuse.ch** intelligence feeds allowed rapid mapping of network socke
 * **URLhaus (`AS14061`):** Linked high-volume malware payload distribution infrastructure to **`DIGITALOCEAN-ASN`**.
 * **Feodo Tracker (`178[.]134[.]47[.]166`):** Confirmed as a **`TrickBot`** botnet C2 server operating over TCP port `443` from `178-134-47-166.dsl.utg.ge` (`AS35805 SILKNET-AS`, **Georgia**).
 
-![ThreatFox Botnet C2 Lookup](screenshots/02-threatfox-botnet-ioc.jpg)
+![ThreatFox Botnet C2 Lookup](screenshots/02-threatfox-botnet-ioc.heic)
 ![Feodo Tracker TrickBot C2 Lookup](screenshots/03-feodotracker-c2.jpg)
 
 ---
