@@ -18,7 +18,7 @@ An unguided threat-hunting investigation across **13,959** Windows Security even
 * **Log Volume Scoping:** Queried all March 2022 events (`index=* date_month=march date_year=2022`), establishing a baseline of **13,959** Windows Security logs.
 * **Rare-Value Outlier Analysis:** Aggregating activity by `UserName` (`index=* | stats count by UserName`) revealed 10 active accounts averaging ~1,000+ events each alongside a single anomalous outlier: **`Amel1a`** (`1` event), a typosquatted imposter mimicking legitimate user `Amelia` (`1,071` events).
 
-![Splunk Imposter Account Frequency Analysis](debrief/01-splunk-imposter-account-stats.jpg)
+![Splunk Imposter Account Frequency Analysis](screenshots/01-splunk-imposter-account-stats.jpg)
 
 ---
 
@@ -26,7 +26,7 @@ An unguided threat-hunting investigation across **13,959** Windows Security even
 * **Behavioral Baseline Comparison:** Filtering process creation logs (`EventID 4688`) for `schtasks.exe` showed expected administrative usage by IT staff (`James`: 32, `Moin`: 28, `Katrina`: 26).
 * **HR Department Anomaly:** Isolated a single unauthorized execution by HR employee **`Chris.fort`**, flagging anomalous persistence/scheduling activity outside IT administrative workflows.
 
-![Splunk Scheduled Task Outlier](debrief/02-splunk-schtasks-anomaly.heic)
+![Splunk Scheduled Task Outlier](screenshots/02-splunk-schtasks-anomaly.heic)
 
 ---
 
@@ -34,7 +34,7 @@ An unguided threat-hunting investigation across **13,959** Windows Security even
 * **Command-Line Auditing:** Hunting for HTTP/download keywords across process command lines (`CommandLine="*http*" OR CommandLine="*urlcache*" OR CommandLine="*download*"`) isolated a malicious execution on workstation **`HR_01`** under HR user **`haroon`** on **`2022-03-04`**.
 * **Payload Delivery Mechanism:** The adversary abused Windows `certutil.exe` (`-urlcache -f`) to download a second-stage file (`benign.exe`) from third-party paste host `controlc.com` (`https://controlc.com`), containing the malicious flag marker `THM{KJ&*H^B0}`.
 
-![Splunk Certutil LOLBIN C2 Execution](debrief/03-splunk-certutil-c2-download.jpg)
+![Splunk Certutil LOLBIN C2 Execution](screenshots/03-splunk-certutil-c2-download.jpg)
 
 ---
 
