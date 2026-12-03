@@ -34,7 +34,7 @@ This investigation covers end-to-end packet-level network forensics across multi
   * **2 packets** sent to non-login endpoints (`/secured/newuser.php` and `/comment.php`).
   * **1 packet** (Frame `#1226`, 711 bytes) containing an empty form submission (`uname=&pass=`).
   * **1 packet** (Frame `#1446`) containing a dummy test account (`test_THM_test` / `insecurepw`).
-  * **2 packets** (Frames `#1272` & `#1280`, 0.01s apart) representing duplicate retransmissions.
+  * **2 packets** (Frames `#1272` and `#1280`, 0.01s apart) representing duplicate retransmissions.
   * **Result:** Isolated **6** verified, unique credential leaks from the 10 raw `POST` frames.
 
 ![HTTP MITM Form Payload Inspection](screenshots/04-wireshark-mitm-credentials.jpg)
@@ -50,11 +50,12 @@ This investigation covers end-to-end packet-level network forensics across multi
 
 ### 4. Covert Tunneling & Application-Layer Exploit Detection
 * **ICMP Tunneling:** Filtered oversized echo packets (`icmp && frame.len > 100`) and inspected the ASCII packet bytes pane on Frame `#42`, uncovering an encapsulated `SSH-2.0-OpenSSH` banner hidden inside ICMP payloads (`ptunnel`).
-* **DNS Data Exfiltration:** Filtered anomalous query lengths (`dns.flags.response == 0 && dns.qry.name.len > 30`), identifying `5,078` high-entropy hex-encoded `MX`, `TXT`, and `CNAME` queries exfiltrating data to `dataexfil[.]com`.
-* **HTTP Anomaly & Log4Shell Hunting:** Applied `User-Agent` as a custom column to spot scanner tooling (`Nmap Scripting Engine`, `wfuzz/2.4`) and typosquatted browser strings, and filtered `http contains "jndi"` to isolate `${jndi:ldap://...}` Log4Shell payloads.
+* **DNS Data Exfiltration:** Filtered anomalous query lengths (`dns.flags.response == 0 && dns.qry.name.len > 30`), identifying `5,078` high-entropy hex-encoded `MX`, `TXT`, and `CNAME` queries streaming data out to `dataexfil[.]com`.
+* **HTTP Anomaly & Log4Shell Hunting:** Applied `User-Agent` as a custom column to spot scanner tooling (`Nmap Scripting Engine`, `wfuzz/2.4`) and typosquatted browser strings, and isolated live `${jndi:ldap://45.137.21.9:1389/...}` Log4Shell injection payloads (Packet `41`).
 
 ![ICMP SSH Tunneling Detection](screenshots/06-wireshark-icmp-tunneling.jpg)
 ![DNS Exfiltration Traffic](screenshots/07-wireshark-dns-tunneling.jpg)
+![HTTP User-Agent & Log4j Detection](screenshots/08-wireshark-http-useragent-log4j.jpg)
 
 ---
 
@@ -65,13 +66,15 @@ To inspect encrypted `TLSv1.3` sessions using captured Pre-Master Secret session
 3. Filtered decrypted traffic with **`http2`** (`115` frames), revealing HTTP/2 `:authority` headers (`safebrowsing[.]googleapis[.]com`) and **Decrypted TLS** payload tabs.
 4. Used **File → Export Objects → HTTP** to extract reassembled plain-text responses (`situla.bitbit.net`, Packet `1644`) where gzip compression obscured inline string searches.
 
-![TLS 1.3 Decryption to HTTP/2](screenshots/08-wireshark-tls-decryption-http2.jpg)
+![TLS 1.3 Decryption to HTTP/2](screenshots/09-wireshark-tls-decryption-http2.jpg)
 
 ---
 
 ### 6. Automated Credential Harvesting & Containment Rules
-* **Credential Auditing (`Tools → Credentials` & `ftp.request.command == "PASS"`):** Audited cleartext HTTP Basic Auth and FTP brute-force sequences (`10.234.125.254` → `10.121.70.151`), pinpointing an anomalous blank password submission at Packet `170`.
-* **Firewall Rule Generation (`Tools → Firewall ACL Rules`):** Generated ready-to-deploy `IPFirewall (ipfw)` deny/allow rules directly from malicious packet headers for rapid host containment.
+* **Credential Auditing (`Tools → Credentials` & `ftp.request.command == "PASS"`):** Audited cleartext HTTP Basic Auth (Packet `237`) and FTP brute-force sequences (`10.234.125.254` → `10.121.70.151`), pinpointing an anomalous blank password submission at Packet `170`.
+* **Firewall Rule Generation (`Tools → Firewall ACL Rules`):** Generated ready-to-deploy `IPFirewall (ipfw)` deny/allow rules directly from malicious packet headers (`Packet 99` and `Packet 231`) for rapid host containment.
+
+![Automated Credential Harvesting](screenshots/10-wireshark-credentials-and-acl.jpg)
 
 ---
 
