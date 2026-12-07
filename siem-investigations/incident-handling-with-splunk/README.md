@@ -18,7 +18,7 @@ An end-to-end SIEM incident investigation reconstructing a multi-stage intrusion
 * **Target Asset Identification:** Isolated `imreallynotbatman.com` hosted on internal web server **`192.168.250.70`**, running the **`Joomla`** Content Management System (`/joomla/administrator/index.php`).
 * **Scanner & Exploit Probing:** Aggregating Suricata alerts (`index=botsv1 imreallynotbatman.com src=40.80.148.42 sourcetype=suricata | stats count by alert.signature`) confirmed automated vulnerability scanning via **`Acunetix`** (`ET SCAN Acunetix`) alongside Shellshock exploitation probes (**`CVE-2014-6271`**).
 
-![Suricata Acunetix & CVE-2014-6271 Alerts](debrief/01-splunk-suricata-cve-recon.jpg)
+![Suricata Acunetix & CVE-2014-6271 Alerts](screenshots/01-splunk-suricata-cve-recon.jpg)
 
 ---
 
@@ -26,7 +26,7 @@ An end-to-end SIEM incident investigation reconstructing a multi-stage intrusion
 * **Credential Brute-Force Attack:** Source IP **`23.22.63.114`** executed `412` automated `POST` login attempts against `/joomla/administrator/index.php` targeting username **`admin`** (`411` unique passwords tested).
 * **Response-Size Anomaly & Secondary Login:** Extracting `passwd` values from `form_data` and sorting by response `bytes` revealed that failed attempts consistently returned `852–857` bytes, whereas password **`batman`** returned **`1,061` bytes**—and was immediately used by a secondary attacker IP (**`40.80.148.42`**) to authenticate into the Joomla admin console.
 
-![Splunk Joomla Brute-Force Response Size Anomaly](debrief/02-splunk-joomla-bruteforce-success.jpg)
+![Splunk Joomla Brute-Force Response Size Anomaly](screenshots/02-splunk-joomla-bruteforce-success.jpg)
 
 ---
 
@@ -34,7 +34,7 @@ An end-to-end SIEM incident investigation reconstructing a multi-stage intrusion
 * **Malicious Binary Execution:** Pivoting to Sysmon process creation logs (`index=botsv1 "3791.exe" sourcetype="XmlWinEventLog" EventCode=1`) confirmed that the attacker uploaded and executed **`3791.exe`** inside `C:\inetpub\wwwroot\joomla\` under the IIS web service account **`NT AUTHORITY\IUSR`**.
 * **Hash Attribution:** Extracted MD5 hash **`AAE3F5A29535E6ABCC2C2754D12A5AF0`**, which cross-referenced in VirusTotal to alternate filename **`ab.exe`**.
 
-![Sysmon 3791.exe Process Execution](debrief/03-splunk-sysmon-3791-execution.jpg)
+![Sysmon 3791.exe Process Execution](screenshots/03-splunk-sysmon-3791-execution.jpg)
 
 ---
 
@@ -43,8 +43,8 @@ An end-to-end SIEM incident investigation reconstructing a multi-stage intrusion
 * **Perimeter Firewall Correlation:** Querying `FortiGate UTM` logs (`index=botsv1 sourcetype=fortigate_utm 40.80.148.42 sql | table _time, srcip, dstip, attack`) confirmed blocked SQL injection attempts matching signature **`HTTP.URI.SQL.Injection`**.
 * **Dynamic DNS C2 Beaconing:** Outbound DNS query logs (`index=botsv1 sourcetype=stream:dns src_ip="192.168.250.70" | stats count by query`) revealed C2 resolution to Dynamic DNS domain **`https://jumpingcrab.com`**.
 
-![Website Defacement & C2 Hostname](debrief/04-splunk-website-defacement.jpg)
-![FortiGate UTM SQL Injection Signature](debrief/05-splunk-fortigate-sqli-utm.jpg)
+![Website Defacement & C2 Hostname](screenshots/04-splunk-website-defacement.jpg)
+![FortiGate UTM SQL Injection Signature](screenshots/05-splunk-fortigate-sqli-utm.jpg)
 
 ---
 
@@ -52,8 +52,8 @@ An end-to-end SIEM incident investigation reconstructing a multi-stage intrusion
 * **Pre-Staged Typosquatted Infrastructure:** Pivoting on **`23.22.63.114`** in VirusTotal Passive DNS uncovered five typosquatted domains pre-staged by the `P01s0n1vy` group (`waynecorinc.com`, `wanecorpinc.com`, `wynecorpinc.com`, `wayneorpinc.com`, `wayncorpinc.com`), tied via historical WHOIS records to registrant email **`lillian.rose@po1s0n1vy.com`**.
 * **Delivery Malware Attribution:** Cross-referencing the campaign's Hybrid Analysis sample (`9709473ab351387aab9e816eff3910b9f28a7a70202e250ed46dba8f820f34a8`) in VirusTotal identified MD5 **`c99131e0169171935c5ac32615ed6261`** under masqueraded screensaver filename **`MirandaTateScreensaver.scr.exe`**.
 
-![OSINT Passive DNS Typosquatted Domains](debrief/06-osint-p01s0n1vy-passive-dns.jpg)
-![VirusTotal Malware Attribution](debrief/07-osint-virustotal-malware-hash.jpg)
+![OSINT Passive DNS Typosquatted Domains](screenshots/06-osint-p01s0n1vy-passive-dns.jpg)
+![VirusTotal Malware Attribution](screenshots/07-osint-virustotal-malware-hash.jpg)
 
 ---
 
