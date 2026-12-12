@@ -12,6 +12,17 @@ An end-to-end SIEM incident investigation reconstructing a multi-stage intrusion
 
 ---
 
+## NIST Incident Response (IR) Lifecycle Mapping
+
+| IR Phase | Investigation Actions & Defensive Controls |
+| :--- | :--- |
+| **1. Preparation** | Established multi-layer SIEM visibility across `192.168.250.70` (`imreallynotbatman.com`), ingesting perimeter IDS/firewall alerts (`Suricata`, `FortiGate UTM`), network streams (`stream:http`, `stream:dns`), and endpoint process telemetry (`Sysmon`). |
+| **2. Detection & Analysis** | Correlated `Acunetix` and `CVE-2014-6271` probes (`40.80.148.42`), isolated a 411-password Joomla brute force (`23.22.63.114`) via response-byte variance (`1,061` vs. `856` bytes), traced `3791.exe` execution under `NT AUTHORITY\IUSR`, and linked Dynamic DNS C2 (`prankglassinebracket[.]jumpingcrab[.]com`) and defacement traffic to `P01s0n1vy` OSINT infrastructure. |
+| **3. Containment, Eradication & Recovery** | Quarantined `192.168.250.70` onto a remediation VLAN, blocked `23.22.63.114` and `40.80.148.42`, sinkholed `prankglassinebracket[.]jumpingcrab[.]com`, removed `3791.exe` and `poisonivy-is-coming-for-you-batman.jpeg`, rotated `admin` credentials, patched `CVE-2014-6271`, and restored from verified clean backups. |
+| **4. Post-Incident Activity** | Deployed Splunk correlation alerts for HTTP `POST` response-size anomalies and `NT AUTHORITY\IUSR` child process execution, enforced MFA on `/joomla/administrator/`, and added pre-staged `P01s0n1vy` typosquatted domains to DNS/email blocklists. |
+
+---
+
 ## Kill Chain Analysis & Investigation Findings
 
 ### 1. Reconnaissance Phase
