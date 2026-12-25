@@ -57,6 +57,13 @@ When a burst of `Medium` and `High` severity process alerts fired on `win-3450`,
 
 ---
 
+## Remediation & Containment Actions
+• Host & Account Containment: Immediately isolate win-3450 from the corporate network, terminate active C2 sessions to 2.tcp.ngrok.io:18282, reset credentials and revoke active tokens for michael.ascot@tryhatme.com, and audit support@tryhatme.com for unauthorized forwarding rules.
+• Perimeter & DNS Blocking: Block and sinkhole haz4rdw4re[.]io, hatmakereurope[.]xyz, trendymillineryco[.]me, and *.ngrok[.]io across the internal DNS resolver, web proxy, and perimeter firewall.
+• Data Loss Assessment & Reimaging: Inspect C:\Users\michael.ascot\downloads\exfiltration\ to determine the exact contents of the exfiltrated ClientPortfolio archive for breach notification compliance, then reimage win-3450 from a verified gold image
+
+---
+
 ## Splunk SPL Triage Queries
 
 ```spl
@@ -67,4 +74,4 @@ index=* "trendymillineryco.me"
 index=* host.name="win-3450" | table _time, datasource, event.code, process.parent.name, process.name, process.command_line, DestinationIP, URL | sort _time
 
 # 3. Scope DNS data exfiltration chunks across all endpoints
-index=* "haz4rdw4re.io" | table _time, host.name, process.command_line
+index=* "haz4rdw4re.io" | table _time, host.name, process.command_line    
