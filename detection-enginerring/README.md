@@ -64,9 +64,9 @@ A purple-team detection engineering exercise conducted alongside simulated adver
 ---
 ## Remediation & Defensive Recommendations
 
-- Prioritize Behavioral Detections Over Static IOCs: Maintain automated Sigma/SIEM rules for registry tampering, periodic beaconing anomalies, and suspicious staging in user-writable directories (%TEMP%, %APPDATA%) rather than relying solely on hash or IP blocklists.
-- Harden Endpoint Tamper Protection: Enforce Windows Defender Tamper Protection via Group Policy or Intune so user-mode or local administrative processes cannot modify DisableRealtimeMonitoring.
-- Restrict Native Discovery & Staging Utilities: Audit and alert on rapid execution chains of native enumeration commands (systeminfo, net localgroup, netstat, ipconfig) writing output to .log or .txt files in temporary directories.
+- Prioritize Behavioral Detections Over Static IOCs: Maintain automated Sigma/SIEM rules for registry tampering, periodic beaconing anomalies, and suspicious staging in user-writable directories (`%TEMP%, %APPDATA%`) rather than relying solely on hash or IP blocklists.
+- Harden Endpoint Tamper Protection: Enforce Windows Defender Tamper Protection via Group Policy or Intune so user-mode or local administrative processes cannot modify `DisableRealtimeMonitoring`.
+- Restrict Native Discovery & Staging Utilities: Audit and alert on rapid execution chains of native enumeration commands (`systeminfo, net localgroup, netstat, ipconfig`) writing output to `.log` or .`txt files` in temporary directories.
 
 ## Sigma Rules Deployed
 
