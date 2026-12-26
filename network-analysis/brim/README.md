@@ -55,9 +55,9 @@ A hands-on network forensics and threat-hunting investigation utilizing **Brim**
 
 ## Remediation & Defensive Recommendations
 
-• C2 & Mining Pool Blocking: Block 104[.]168[.]44[.]45 and 101[.]201[.]172[.]235 at the perimeter firewall and egress proxy, and enforce strict egress filtering blocking outbound IRC (port 6666) and unauthorized mining stratum ports (8888, 19999).
-• Endpoint Containment: Immediately isolate internal hosts 10.22.5.47 (Cobalt Strike / IcedID) and 192.168.1.100 (Cryptominer) for memory/disk forensics and clean reimaging.
-• Protocol Hardening: Enforce HTTPS/TLS across all internal and external authentication portals to eliminate cleartext credential exposure (SID 2012887).
+- C2 & Mining Pool Blocking: Block 104[.]168[.]44[.]45 and 101[.]201[.]172[.]235 at the perimeter firewall and egress proxy, and enforce strict egress filtering blocking outbound IRC (port 6666) and unauthorized mining stratum ports (8888, 19999).
+- Endpoint Containment: Immediately isolate internal hosts 10.22.5.47 (Cobalt Strike / IcedID) and 192.168.1.100 (Cryptominer) for memory/disk forensics and clean reimaging.
+- Protocol Hardening: Enforce HTTPS/TLS across all internal and external authentication portals to eliminate cleartext credential exposure (SID 2012887).
 
 ---
 
