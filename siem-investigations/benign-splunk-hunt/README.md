@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-An unguided threat-hunting investigation across **13,959** Windows Security event logs (`March 2022`) to identify anomalous user behavior within a corporate environment (`cybertees.local`). By combining frequency aggregation (`stats count`), rare-value outlier detection, and process command-line auditing, the investigation uncovered a typosquatted imposter account, unauthorized scheduled task execution by HR personnel, and a Living-off-the-Land Binary (`certutil.exe`) payload download from an external paste service.
+A threat-hunting investigation across **13,959** Windows Security event logs (`March 2022`) to identify anomalous user behavior within a corporate environment (`cybertees.local`). By combining frequency aggregation (`stats count`), rare-value outlier detection, and process command-line auditing, the investigation uncovered a typosquatted imposter account, unauthorized scheduled task execution by HR personnel, and a Living-off-the-Land Binary (`certutil.exe`) payload download from an external paste service.
 
 ---
 
